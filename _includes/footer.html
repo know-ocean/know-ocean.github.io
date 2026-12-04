@@ -1,0 +1,26 @@
+<footer class="footer">
+    <div class="wrap">
+        <p><strong class="footer-title">{{ site.title | default: 'KnowOcean' | escape }}</strong>{% if site.description %}<br><em class="footer-tagline">{{
+            site.description | escape }}</em>{% endif %}</p>
+        <nav aria-label="Footer">{% for item in site.data.navigation.footer %}
+            <a href="{{ item.url | relative_url | escape }}">{{ item.name | escape }}</a>
+            {% endfor %}
+        </nav>
+        <p class="footer-disclaimer">KnowOcean is a personal website. Its content and opinions are the author’s own and
+            do not represent the U.S. Department of Commerce or NOAA. <a
+                href="{{ '/disclaimer/' | relative_url }}">Full disclaimer</a></p>
+        {% assign support_url = site.data.authors['jason-conner'].support_url %}
+        {% if support_url %}
+        <p class="footer-support">KnowOcean is free and independent. If it taught you something, <a
+                href="{{ support_url | escape }}" rel="noopener">buy me a coffee ☕</a> to help keep it going.</p>
+        {% endif %}
+        {% if site.email and site.email != empty %}<a href="mailto:{{ site.email | escape }}">{{ site.email | escape
+            }}</a>{% endif %}
+        {% if site.data.social.size > 0 %}
+        <nav aria-label="Social links">{% for account in site.data.social %}
+            <a href="{{ account.url | escape }}">{{ account.name | escape }}</a>
+            {% endfor %}
+        </nav>
+        {% endif %}
+    </div>
+</footer>

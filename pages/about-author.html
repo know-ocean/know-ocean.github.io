@@ -1,0 +1,39 @@
+---
+layout: page
+title: About the author
+description: Jason Conner, fisheries biologist at NOAA's Alaska Fisheries Science Center and writer of KnowOcean.
+permalink: /about/author/
+hero: /assets/images/sponge_jc.jpg
+hero_alt: Jason Conner scuba diving over a coral reef, holding a camera.
+---
+<div class="prose">
+    <blockquote><p><em>I must down to the seas again</em></p></blockquote>
+    {% assign profile_count = 0 %}
+    {% for entry in site.data.authors %}
+    {% assign author = entry[1] %}
+    {% assign name = author.name | strip %}
+    {% if name != empty %}
+    {% assign profile_count = profile_count | plus: 1 %}
+    <section>
+        <h2>{{ name | escape }}</h2>
+        {% if author.photo and author.photo != page.hero %}<figure class="portrait"><img src="{{ author.photo | relative_url }}" width="960" height="720" alt="{{ author.photo_alt | escape }}"></figure>{% endif %}
+        {% if author.role %}<p><em>{{ author.role | escape }}</em></p>{% endif %}
+        <p>{{ author.bio | strip | default: 'A biography has not yet been published.' | escape }}</p>
+        {% if author.background %}<p>{{ author.background | strip | escape }}</p>{% endif %}
+        {% if author.career_summary %}<p>{{ author.career_summary | strip | escape }}</p>{% endif %}
+        {% if author.experience.size > 0 %}
+        <h3>Experience</h3>
+        <ul>{% for job in author.experience %}
+            <li><strong>{{ job.year | escape }}</strong> {{ job.role | escape }}{% if job.place %} <em>{{ job.place | escape }}</em>{% endif %}</li>
+            {% endfor %}</ul>
+        {% endif %}
+        {% if author.support_url %}<p><a href="{{ author.support_url | escape }}">Buy me a coffee ☕</a></p>{% endif %}
+        {% if author.links.size > 0 %}<p>{% for link in author.links %}<a rel="me" href="{{ link.url | escape }}">{{ link.name | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>{% endif %}
+    </section>
+    {% endif %}
+    {% endfor %}
+    {% if profile_count == 0 %}
+    <p>No founder biography or contributor profiles have been published yet.</p>
+    {% endif %}
+    <p><a href="{{ '/explore/authors/' | relative_url }}">Browse articles by author</a>.</p>
+</div>

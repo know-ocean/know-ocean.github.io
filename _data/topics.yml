@@ -1,0 +1,11 @@
+- name: Ocean observation
+  description: How instruments, satellites and field surveys help us read the sea.
+- name: Marine ecosystems
+  description: The organisms, habitats and relationships that sustain life underwater.
+- name: Coastal change
+  description: How shorelines shift and what those changes mean for coastal communities.
+- name: Marine careers
+  description: Paths into marine science, and the skills and stories behind them.
+  hero: /assets/images/sketch_kelp-1024.jpg
+  hero_alt: Pencil sketch of a kelp forest and its inhabitants.
+  hero_position: 50% 90%

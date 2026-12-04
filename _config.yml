@@ -1,0 +1,31 @@
+title: KnowOcean
+description: "From Zooplankton to Cetaceans: Observations from a Life at Sea"
+lang: en
+url: http://localhost:4000
+baseurl: ""
+email: knowocean.org@gmail.com
+newsletter_url:
+
+permalink: /blog/:year/:month/:day/:title/
+editorial_page_size: 10
+collections:
+  episodes:
+    output: true
+    permalink: /podcast/episodes/:name/
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}
+  - scope: {path: "", type: episodes}
+    values: {layout: episode}
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md
+  - docs
+  - plan.md
+  - old

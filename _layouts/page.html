@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<header class="page-head{% if page.hero %} has-hero{% endif %}">
+    <div class="page-head-copy">
+        {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow | escape }}</p>{% endif %}
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+    </div>
+    {% if page.hero %}
+    <figure class="plate">
+        <img src="{{ page.hero | relative_url }}" alt="{{ page.hero_alt | escape }}" fetchpriority="high"{% if page.hero_position %} style="object-position: {{ page.hero_position | escape }}"{% endif %}>
+    </figure>
+    {% endif %}
+</header>
+{{ content }}

@@ -1,0 +1,16 @@
+primary:
+  - { name: Home, url: / }
+  - { name: Blog, url: /blog/ }
+  - { name: Podcast, url: /podcast/ }
+  - { name: Learning, url: /learning/ }
+  - { name: About, url: /about/ }
+  - { name: Contact, url: /contact/ }
+footer:
+  - { name: About, url: /about/ }
+  - { name: Contact, url: /contact/ }
+  - { name: Search, url: /search/ }
+  - { name: Newsletter, url: /newsletter/ }
+  - { name: Blog feed, url: /feed.xml }
+  - { name: Privacy, url: /privacy/ }
+  - { name: Terms, url: /terms/ }
+  - { name: Disclaimer, url: /disclaimer/ }

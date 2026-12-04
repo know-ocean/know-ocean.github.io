@@ -1,0 +1,96 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- assign publication = site.title | default: 'KnowOcean' -%}
+{%- assign headline = page.title | default: publication -%}
+{%- capture browser_title -%}{% if page.url != '/' and headline != publication %}{{ headline }} · {% endif %}{{
+publication }}{%- endcapture -%}
+{%- assign summary = page.description | default: page.excerpt | default: site.description | strip_html |
+normalize_whitespace -%}
+{%- assign canonical = page.canonical_url | default: page.url | absolute_url -%}
+{%- assign photo = page.image | default: page.featured_image | default: page.artwork -%}
+{%- assign schema_type = 'WebPage' -%}
+{%- assign og_type = 'website' -%}
+{%- if page.collection == 'posts' or page.layout == 'post' -%}
+{%- assign schema_type = 'BlogPosting' -%}
+{%- assign og_type = 'article' -%}
+{%- assign author_name = site.data.authors[page.author].name | default: page.author -%}
+{%- elsif page.collection == 'episodes' or page.layout == 'episode' -%}
+{%- assign schema_type = 'PodcastEpisode' -%}
+{%- assign photo = photo | default: site.data.podcast.artwork -%}
+{%- elsif page.url == '/' -%}
+{%- assign schema_type = 'WebSite' -%}
+{%- assign headline = publication -%}
+{%- endif -%}
+{%- assign image_url = photo.path | default: photo | default: '/assets/images/brand/social.png' | absolute_url -%}
+<title>{{ browser_title | escape }}</title>
+{% if summary != empty %}
+<meta name="description" content="{{ summary | escape }}">{% endif %}
+{% if site.data.podcast.advertise_feed %}
+<link rel="alternate" type="application/rss+xml" title="{{ site.data.podcast.title | default: publication | escape }}"
+    href="{{ '/podcast/feed.xml' | relative_url }}">{% endif %}
+{% if page.noindex or page.url == '/404.html' %}
+<meta name="robots" content="noindex, follow">{% endif %}
+<link rel="canonical" href="{{ canonical | escape }}">
+<link rel="alternate" type="application/atom+xml" title="{{ publication | escape }} blog feed"
+    href="{{ '/feed.xml' | relative_url }}">
+{% for size in (1..2) %}{% assign px = size | times: 16 %}
+<link rel="icon" type="image/png" sizes="{{ px }}x{{ px }}"
+    href="{{ '/assets/images/brand/compact-mark-' | append: px | append: '.png' | relative_url }}">
+{% endfor %}
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/brand/logo_180.png' | relative_url }}">
+<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+<meta name="theme-color" content="#082832">
+<link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:site_name" content="{{ publication | escape }}">
+<meta property="og:title" content="{{ headline | escape }}">
+<meta property="og:url" content="{{ canonical | escape }}">
+<meta property="og:image" content="{{ image_url | escape }}">
+{% if summary != empty %}
+<meta property="og:description" content="{{ summary | escape }}">{% endif %}
+{% if og_type == 'article' and page.date %}
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ headline | escape }}">
+<meta name="twitter:image" content="{{ image_url | escape }}">
+{% if summary != empty %}
+<meta name="twitter:description" content="{{ summary | escape }}">{% endif %}
+{%- capture structured_data -%}
+{
+"@context": "https://schema.org",
+"@type": {{ schema_type | jsonify }},
+"name": {{ headline | jsonify }},
+"url": {{ canonical | jsonify }},
+"image": {{ image_url | jsonify }},
+{% if summary != empty %}"description": {{ summary | jsonify }},{% endif %}
+{% if schema_type == 'BlogPosting' %}
+"headline": {{ headline | jsonify }},
+{% if author_name %}{% assign author_profile = site.data.authors[page.author] %}"author": {"@type": "Person", "name": {{ author_name | jsonify }}, "url": {{ '/about/author/' | absolute_url | jsonify }}{% if author_profile.role %}, "jobTitle": {{ author_profile.role | jsonify }}{% endif %}{% if author_profile.links.size > 0 %}, "sameAs": {{ author_profile.links | map: 'url' | jsonify }}{% endif %}},{% endif %}
+{% elsif schema_type == 'PodcastEpisode' %}
+{% if page.episode_number %}"episodeNumber": {{ page.episode_number | jsonify }},{% endif %}
+{% if site.data.podcast.title %}"partOfSeries": {"@type": "PodcastSeries", "name": {{ site.data.podcast.title | jsonify
+}}},{% endif %}
+{% endif %}
+{% if page.date %}"datePublished": {{ page.date | date_to_xmlschema | jsonify }},{% endif %}
+"publisher": {"@type": "Organization", "name": {{ publication | jsonify }}, "url": {{ '/' | absolute_url | jsonify }},
+"logo": {{ '/assets/images/brand/logo_512.png' | absolute_url | jsonify }}}
+}
+{%- endcapture -%}
+<script type="application/ld+json">{{ structured_data | replace: '<', '\u003c' }}</script>
+{%- if page.url == '/about/author/' -%}
+{%- assign person = site.data.authors['jason-conner'] -%}
+{%- capture person_data -%}
+{
+"@context": "https://schema.org",
+"@type": "Person",
+"name": {{ person.name | jsonify }},
+"url": {{ '/about/author/' | absolute_url | jsonify }},
+"jobTitle": {{ person.role | jsonify }},
+"description": {{ person.bio | strip | jsonify }},
+"knowsAbout": {{ person.knows_about | jsonify }}
+{% if person.links.size > 0 %},"sameAs": {{ person.links | map: 'url' | jsonify }}{% endif %}
+}
+{%- endcapture -%}
+<script type="application/ld+json">{{ person_data | replace: '<', '\u003c' }}</script>
+{%- endif -%}
