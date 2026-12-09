@@ -3,14 +3,15 @@ title: Why I love it
 date: 2026-12-05
 slug: why-I-love-it
 published: true
-categories: marine careers
+categories: '"marine careers"'
 tags:
   - careers
   - education
+layout: post
 ---
 We love the ocean for many reasons: peacefulness, excitement, mystery...
 
-But to love the study of the ocean is different. When I talk to the public about my job, many people say, "that must be thrilling!" And I jovially reply, "It was decades ago, but it's starting to feel like work." Don't be disappointed in me, gallows humor is expected in the field.
+But to love the study of the ocean is different. When I talk to people about my job, many say, "that must be thrilling!" And I jovially reply, "It *was* decades ago, but it's starting to feel like work." Don't be disappointed in me, gallows humor is expected in the field.
 
 But I do love working in/around/about the ocean, in an almost childish way. And as a career, it's everything I hoped it would be. If you are still in school, let me assure you that this work requires every class you have ever taken:
   - **Biology:** duh...
