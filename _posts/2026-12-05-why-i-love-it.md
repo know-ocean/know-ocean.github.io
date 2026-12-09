@@ -5,7 +5,7 @@ slug: why-I-love-it
 published: true
 featured_image: /assets/images/sketch_seamount.jpg
 image_alt: Pencil sketch of a seamount.
-image_position: 50% 90%
+image_position: 50% 5%
 categories:
   - Marine careers
 tags:
