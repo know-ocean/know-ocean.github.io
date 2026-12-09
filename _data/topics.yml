@@ -1,7 +1,9 @@
-- name: Life at sea
-  description: Expert advice on marine fieldwork, from the gear to the science to the people who make it happen.
-- name: Ocean analysis
-  description: How to make sense of the ocean's statistical realities, from plankton to whales.
+- name: Deckhands
+  description: Expert advice on life at sea and marine fieldwork, from the gear to the science to the people who make it happen.
+- name: Into the deep
+  description: How to make sense of the ocean's statistical realities, from plankton to whales and their tangled web.
+- name: Sea-words
+  description: Reflections on adventures in marine science, and the literature that preserves them. 
 - name: Marine careers
   description: Paths into marine science, and the skills and stories behind them.
   hero: /assets/images/sketch_kelp-1024.jpg
