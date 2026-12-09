@@ -12,10 +12,17 @@ layout: default
             {% assign deck = page.subtitle | default: page.description %}{% if deck %}<p>{{ deck | escape }}</p>{% endif %}
             {% include article-meta.html post=page %}
         </div>
-        {% if photo %}<figure class="plate"><img src="{{ photo.path | default: photo | relative_url | escape }}"
-                alt="{{ page.image_alt | default: photo.alt | escape }}">{% if page.image_caption %}<figcaption>{{
-                page.image_caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
+        {% if photo %}
+        <figure class="plate">
+            <img src="{{ photo.path | default: photo | relative_url | escape }}"
+                alt="{{ page.image_alt | default: photo.alt | escape }}"{% if page.image_position %}
+                data-image-position="{{ page.image_position | escape }}"{% endif %}>
+            {% if page.image_caption %}<figcaption>{{ page.image_caption | escape }}</figcaption>{% endif %}
+        </figure>
+        {% endif %}
     </header>
+    {% if photo and page.image_position %}<script defer
+        src="{{ '/assets/js/image-position.js' | relative_url }}"></script>{% endif %}
     {% unless page.toc == false %}
     <nav hidden data-article-toc aria-label="On this page">
         <p class="eyebrow">On this page</p>
