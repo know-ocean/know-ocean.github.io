@@ -4,7 +4,7 @@ date: 2026-12-09
 slug: thar-she-blows
 featured_image: /assets/images/sketch_humpback Medium.jpeg
 image_alt: Pencil sketch of a breaching whale.
-image_position: 50% 10%
+image_position: 50% 35%
 published: true
 categories:
   - Sea-words
