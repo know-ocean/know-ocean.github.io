@@ -3,7 +3,8 @@ title: Why I love it
 date: 2026-12-05
 slug: why-I-love-it
 published: true
-categories: '"marine careers"'
+categories: 
+  - marine careers
 tags:
   - careers
   - education
