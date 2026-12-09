@@ -418,6 +418,14 @@ a[aria-current='page'] {
     color: var(--accent);
 }
 
+.post-head .eyebrow {
+    flex-wrap: wrap;
+}
+
+.post-head .eyebrow a {
+    color: inherit;
+}
+
 .page-head .eyebrow::before {
     content: "";
     width: 1.8rem;
@@ -429,6 +437,16 @@ a[aria-current='page'] {
     max-width: 52ch;
     margin-bottom: 0;
     font: 1.17rem/1.48 var(--serif);
+}
+
+.post-head .article-meta {
+    color: var(--paper);
+}
+
+.post-head .plate figcaption {
+    padding: .5rem 1rem;
+    color: var(--paper);
+    font-size: .9rem;
 }
 
 .prose {

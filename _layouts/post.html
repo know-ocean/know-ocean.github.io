@@ -2,18 +2,20 @@
 layout: default
 ---
 <article>
-    <header>
-        <p class="eyebrow"><a href="{{ '/blog/' | relative_url }}">Blog</a>{% for name in page.categories %}{% assign
-            term = site.data.editorial_categories[name] %} · <a href="{{ term.url | relative_url }}">{{ name | escape
-                }}</a>{% endfor %}</p>
-        <h1>{{ page.title | escape }}</h1>
-        {% assign deck = page.subtitle | default: page.description %}{% if deck %}<p>{{ deck | escape }}</p>{% endif %}
-        {% include article-meta.html post=page %}
-    </header>
     {% assign photo = page.featured_image | default: page.image %}
-    {% if photo %}<figure><img src="{{ photo.path | default: photo | relative_url | escape }}"
-            alt="{{ page.image_alt | default: photo.alt | escape }}">{% if page.image_caption %}<figcaption>{{
-            page.image_caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
+    <header class="page-head post-head{% if photo %} has-hero{% endif %}">
+        <div class="page-head-copy">
+            <p class="eyebrow"><a href="{{ '/blog/' | relative_url }}">Blog</a>{% for name in page.categories %}{% assign
+                term = site.data.editorial_categories[name] %} · <a href="{{ term.url | relative_url }}">{{ name |
+                    escape }}</a>{% endfor %}</p>
+            <h1>{{ page.title | escape }}</h1>
+            {% assign deck = page.subtitle | default: page.description %}{% if deck %}<p>{{ deck | escape }}</p>{% endif %}
+            {% include article-meta.html post=page %}
+        </div>
+        {% if photo %}<figure class="plate"><img src="{{ photo.path | default: photo | relative_url | escape }}"
+                alt="{{ page.image_alt | default: photo.alt | escape }}">{% if page.image_caption %}<figcaption>{{
+                page.image_caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
+    </header>
     {% unless page.toc == false %}
     <nav hidden data-article-toc aria-label="On this page">
         <p class="eyebrow">On this page</p>
