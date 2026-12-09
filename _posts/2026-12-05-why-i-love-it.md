@@ -3,8 +3,10 @@ title: Why I love it
 date: 2026-12-05
 slug: why-I-love-it
 published: true
-categories: 
-  - marine careers
+featured_image: /assets/images/sketch_seamount.jpg
+image_alt: Pencil sketch of a seamount.
+categories:
+  - Marine careers
 tags:
   - careers
   - education
