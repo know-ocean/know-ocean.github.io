@@ -19,9 +19,9 @@ How to change what's on each page, and which changes have to be made in more tha
 | **About the author** `/about/author/` | `_data/authors.yml` | Photo, role, bio, background, career summary, experience list and links all come from the data file. The page template is `pages/about-author.html`. |
 | **Partnerships** `/about/partners/` | `pages/about-partners.html` | Disclosure page. |
 | **Contact** `/contact/` | `email` in `_config.yml`; wording in `pages/contact.html` | With no email set, the page says it isn't accepting messages. |
-| **Newsletter** `/newsletter/` | `newsletter_url` in `_config.yml`; wording in `pages/newsletter.html` and `_includes/newsletter.html` | Blank means a "not open yet" notice. The signup form is at your email provider, not on this site. |
+| **Newsletter** `/newsletter/` | `_includes/newsletter.html`; wording in `pages/newsletter.html` | The shared signup form submits email addresses directly to Buttondown for newsletter delivery. |
 | **Disclaimer** `/disclaimer/` | `pages/disclaimer.html` | See "Disclaimer wording" below. |
-| **Privacy / Terms** | `pages/privacy.html`, `pages/terms.html` | Both are still placeholders. Replace them before enabling a newsletter provider or analytics. |
+| **Privacy / Terms** | `pages/privacy.html`, `pages/terms.html` | Both are still placeholders; add publication-specific data handling and reuse details before promoting the newsletter signup. |
 | **Search** `/search/` | Nothing to write | Built from `/search.json`. A page or post with `search: false` in its front matter is left out. |
 | **404** | `pages/404.html` | |
 
@@ -97,7 +97,7 @@ Commit the regenerated PNG and JPEG files as well as the scripts. Social network
 | Setting | Where | Effect |
 | --- | --- | --- |
 | `email` | `_config.yml` | Contact page, footer mail link |
-| `newsletter_url` | `_config.yml` | Turns the newsletter signup from "not open yet" into a link |
+| Buttondown form | `_includes/newsletter.html` | Submits newsletter signups to Buttondown |
 | `advertise_feed` | `_data/podcast.yml` | Shows the RSS button on the Subscribe page and the feed link in the page head. It does not turn the feed on or off. |
 | `platforms` | `_data/podcast.yml` | Podcast-app buttons on the Subscribe page |
 | `owner_name` + `owner_email` | `_data/podcast.yml` | Both are needed for the feed's owner block; the email is public |

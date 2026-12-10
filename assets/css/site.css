@@ -520,6 +520,39 @@ input[type='email'] {
     align-items: center;
 }
 
+.newsletter .embeddable-buttondown-form {
+    max-width: 32rem;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.newsletter .embeddable-buttondown-form input[type='email'] {
+    width: 100%;
+    border-color: var(--rule);
+    background: var(--paper);
+}
+
+.newsletter .embeddable-buttondown-form button {
+    align-self: flex-start;
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--paper);
+}
+
+.newsletter .embeddable-buttondown-form button:hover {
+    background: var(--link);
+}
+
+.newsletter .embeddable-buttondown-form p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.newsletter .embeddable-buttondown-form p a {
+    color: var(--muted);
+}
+
 .search-results li {
     padding-block: .75rem;
     border-bottom: 1px solid var(--rule);

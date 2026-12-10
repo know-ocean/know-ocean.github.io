@@ -58,10 +58,10 @@ For standalone pages, follow a [page source](pages/about.html): use `layout: pag
 | Setting | Where it is used |
 | --- | --- |
 | `email` in site config | A public address, not a credential. [Contact](pages/contact.html) and the [footer](_includes/footer.html) render a mail link. Contact covers general questions, pitches/corrections, guest suggestions and partnerships (`/contact/#partnerships`). No address means no submission channel; there is no contact form. |
-| `newsletter_url` in site config | The [newsletter component](_includes/newsletter.html) links to the signup destination from Home, posts and `/newsletter/`. Leave it blank until signup is live: readers get a closed notice and blog-feed link. Email collection happens at the provider, not in this site. |
+| Buttondown newsletter form | The [newsletter component](_includes/newsletter.html) appears on Home, posts and `/newsletter/`. It submits email addresses directly to Buttondown for newsletter delivery; email collection does not happen on this site. |
 | `_data/social.yml` | Optional list of `{name, url}` records for public accounts. Use full HTTPS profile URLs; omit the list or use `[]` to hide the footer social navigation. LinkedIn/email **share** links on articles are independent of these accounts. |
 
-Before enabling a provider, replace the editable [privacy](pages/privacy.html) and [terms](pages/terms.html) placeholders with the actual operator, data handling and reuse policies. Podcast owner email is a separate, public feed setting, not a fallback for site contact.
+The [privacy](pages/privacy.html) and [terms](pages/terms.html) pages still need publication-specific details before promoting the newsletter signup. Podcast owner email is a separate, public feed setting, not a fallback for site contact.
 
 ## Deploy to GitHub Pages
 
