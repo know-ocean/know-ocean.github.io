@@ -1,10 +1,20 @@
 primary:
   - { name: Home, url: / }
-  - { name: Blog, url: /blog/ }
-  - { name: Podcast, url: /podcast/ }
-  - { name: Learning, url: /learning/ }
-  - { name: About, url: /about/ }
-  - { name: Contact, url: /contact/ }
+  - name: Explore
+    children:
+      - { name: Blog, url: /blog/ }
+      - { name: Podcasts, url: /podcast/ }
+      - { name: Newsletter, url: /newsletter/ }
+  - name: Learn
+    children:
+      - { name: Tutoring & Mentoring, url: /learning/ }
+      - { name: Speaking, url: /learning/speaking/ }
+      - { name: Resources, url: /learning/resources/ }
+  - name: About
+    children:
+      - { name: About KnowOcean, url: /about/ }
+      - { name: About the Scientist, url: /about/author/ }
+      - { name: Contact, url: /contact/ }
 footer:
   - { name: About, url: /about/ }
   - { name: Contact, url: /contact/ }

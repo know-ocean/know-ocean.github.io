@@ -155,12 +155,77 @@ main.wrap {
     padding-block: .6rem;
 }
 
-.primary-nav ul,
+.primary-nav > ul,
 .topic-bar ul,
 .breadcrumbs ol {
     list-style: none;
     margin: 0;
     padding: 0;
+}
+
+.primary-nav > ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .3rem 1.15rem;
+}
+
+.primary-nav .nav-dropdown {
+    position: relative;
+}
+
+.primary-nav summary {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding-block: .4rem;
+    font: 600 .89rem/1.45 var(--sans);
+    cursor: pointer;
+    list-style: none;
+}
+
+.primary-nav summary::-webkit-details-marker {
+    display: none;
+}
+
+.primary-nav summary::after {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border: .28rem solid transparent;
+    border-top-color: currentColor;
+    content: "";
+    transform: translateY(.14rem);
+}
+
+.primary-nav details[open] summary::after {
+    transform: translateY(-.14rem) rotate(180deg);
+}
+
+.primary-nav .nav-dropdown > details > ul {
+    position: absolute;
+    z-index: 5;
+    top: 100%;
+    left: 0;
+    display: grid;
+    min-width: 13rem;
+    gap: .1rem;
+    padding: .45rem;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 .4rem 1rem rgb(0 0 0 / 14%);
+}
+
+.primary-nav .nav-dropdown > details > ul a {
+    display: block;
+    padding: .55rem .7rem;
+    white-space: nowrap;
+}
+
+.primary-nav .nav-dropdown > details > ul a:hover,
+.primary-nav .nav-dropdown > details > ul a:focus-visible {
+    background: var(--surface);
 }
 
 .brand {
@@ -191,6 +256,7 @@ main.wrap {
 .primary-nav a:hover,
 .topic-bar a:hover,
 .footer nav a:hover,
+.primary-nav summary:hover,
 a[aria-current='page'] {
     text-decoration: underline;
     text-underline-offset: .35em;
@@ -579,8 +645,15 @@ input[type='email'] {
     }
 
     .primary-nav,
-    .primary-nav ul {
+    .primary-nav > ul {
         gap: .15rem 1rem;
+    }
+
+    .primary-nav .nav-dropdown > details > ul {
+        position: static;
+        width: max-content;
+        max-width: calc(100vw - 2rem);
+        box-shadow: none;
     }
 
     .masthead>.wrap {
