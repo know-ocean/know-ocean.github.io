@@ -3,7 +3,7 @@ description: "From Zooplankton to Cetaceans: Observations from a Life at Sea"
 lang: en
 url: http://localhost:4000
 baseurl: ""
-email: knowocean.org@gmail.com
+email: info@knowocean.org
 
 permalink: /blog/:year/:month/:day/:title/
 editorial_page_size: 10
