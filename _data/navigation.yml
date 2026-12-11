@@ -5,6 +5,7 @@ primary:
       - { name: Blog, url: /blog/ }
       - { name: Podcasts, url: /podcast/ }
       - { name: Newsletter, url: /newsletter/ }
+      - { name: Search, url: /search/ }
   - name: Learn
     children:
       - { name: Tutoring & Mentoring, url: /learning/ }
