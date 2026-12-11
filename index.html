@@ -9,7 +9,7 @@ image: /assets/images/brand/social.png
         <p class="eyebrow edition">From Zooplankton to Cetaceans</p>
         <p class="cover-subtitle">Observations from a Life at Sea</p>
         <h1 id="cover-title">Decoding<br>the <em>ocean.</em></h1>
-        <p class="standfirst">A closer look at the living sea, its statistical realities, and
+        <p class="standfirst">A closer look at the living sea, its statistical inferences, and
             how to make a career of them.
         </p>
         <a class="cover-link" href="#journal-title">Read the latest <span aria-hidden="true">↓</span></a>
@@ -45,9 +45,6 @@ image: /assets/images/brand/social.png
             {% endunless %}
             {% endfor %}
         </div>
-        {% else %}
-        <p class="desk-note">The journal’s first pages are still ahead. In the meantime, the topic index outlines the
-            questions we’re interested in.</p>
         {% endif %}
         <a class="text-link" href="{{ '/blog/' | relative_url }}">Visit the article archive <span
                 aria-hidden="true">→</span></a>
@@ -86,11 +83,12 @@ image: /assets/images/brand/social.png
         {% assign editor = site.data.authors['jason-conner'] %}
         {% if editor.photo %}<figure class="portrait"><img src="{{ editor.photo | relative_url }}" width="960"
                 height="720" loading="lazy" alt="{{ editor.photo_alt | escape }}"></figure>{% endif %}
-        <p>{{ site.title | default: 'KnowOcean' | escape }} is a personal publication by <a
+        <p>{{ site.title | default: 'KnowOcean' | escape }} is a personal project by <a
                 href="{{ '/about/author/' | relative_url }}">Jason Conner</a>, a marine biologist with over 20 years 
-                of experience in almost every facet of marine science. His views are his own and do not represent NOAA or the
+                of experience in almost every facet of marine science. Site contents are curated outside his official 
+            work duties, and the expressed views are his own and do not represent NOAA or the
             U.S. Department of Commerce (<a href="{{ '/disclaimer/' | relative_url }}">disclaimer</a>).
-            We start with what can be observed and ask what it means for life along the coast and offshore.</p><a
+            We welcome you to our lifelong exploration of the sea and hope to guide your own adventures and aspirations.</p><a
             class="text-link" href="{{ '/about/editorial-approach/' | relative_url }}">Our editorial approach →</a>
     </section>
 </div>

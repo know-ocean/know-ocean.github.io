@@ -5,19 +5,21 @@ jason-conner:
   photo: /assets/images/sponge_jc.jpg
   photo_alt: Jason Conner scuba diving over a coral reef, holding a camera.
   bio: >-
-    Jason Conner is a fisheries biologist at NOAA's Alaska Fisheries Science Center. He conducts research and
-    participates in fisheries resource surveys in the eastern Bering Sea, often as Chief Scientist, and compiles the
-    results for the stock assessment statisticians who set limits on commercial fishing of groundfish and invertebrates.
-    His research includes how climate variation affects certain non-commercial fish species.
+    Jason Conner is a fisheries biologist at NOAA's Alaska Fisheries Science Center. He currently studies fish
+    ages, including microscopic otolith ring counts, Fourier-Transform Near-Infrared Spectroscopic age prediction, 
+    and he works on the cutting edge of using machine learning models to predict fish ages needed to produce age-structure
+    stock assessment models. Prior to that, Jason led research on bottom trawl surveys in the Bering Sea for 2 decades. 
+    He worked closely with stock assessment scientists, commercial fishermen and international marine scientists (Korea, E.U.).
+    He is considered an expert in the study of statistical error in measurement and sampling.
   background: >-
     Jason previously worked for NOAA on the East Coast (Maine through Virginia) in fisheries management, enterprise
-    database development and marine mammal stranding response. He earned a B.A. in Biology at the University of
-    Colorado and studied zooplankton ecology as a graduate student at the University of Massachusetts Dartmouth. He is
-    an alumnus of the Sea Education Association's nautical science and practical oceanography program, sailing aboard
-    the SSV Corwith Cramer, and later returned as a visiting scientist and instructor on a voyage from Tahiti to Hawaii
-    aboard the SSV Robert C. Seamans. His outreach includes the Fish on Ice display at Seattle's Fall Fishermen's
-    Festival, Marine Exploration Weekend at Pacific Science Center, the Bryant Elementary Science Fair and career expos.
-  knows_about: [Fisheries science, Bering Sea ecology, Stock assessment surveys, Zooplankton ecology]
+    database development and marine mammal research. He earned a B.A. in Biology at the University of
+    Colorado, Boulder and studied zooplankton ecology as a graduate student at the University of Massachusetts, Dartmouth. He is
+    an alumnus of the Sea Education Association, sailing aboard the SSV Corwith Cramer. Jason later returned as a visiting scientist 
+    and instructor on a voyage from Tahiti to Hawaii aboard the SSV Robert C. Seamans. He has been involved with public outreach
+    at the Seattle Aquarium, the Pacific Science Center, perennially at the Fishermen's Fall Festival in Ballard, and 
+    many visits to local school classrooms.
+  knows_about: [Marine science, Bering Sea ecology, Fishery surveys, Zooplankton ecology, Stock assessments, Statistics, Machine learning]
   links:
     - {name: X / Twitter, url: "https://twitter.com/KnowOceanOrg"}
   # Add LinkedIn and GitHub here once you have the URLs, e.g. {name: LinkedIn, url: "https://www.linkedin.com/in/..."}
