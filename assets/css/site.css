@@ -977,11 +977,13 @@ a[aria-current='page'] {
 
 .page-head.has-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+    column-gap: clamp(1rem, 2vw, 2rem);
     padding: 0;
 }
 
 .page-head.has-hero .page-head-copy {
+    min-width: 0;
     padding: clamp(1.6rem, 4vw, 3.2rem);
     align-self: center;
 }
@@ -1001,6 +1003,7 @@ a[aria-current='page'] {
 }
 
 .quote {
+  width: fit-content;
   margin: 1.5em 0;
 }
 
