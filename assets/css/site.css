@@ -999,3 +999,17 @@ a[aria-current='page'] {
         aspect-ratio: 1.6;
     }
 }
+
+.quote {
+  margin: 1.5em 0;
+}
+
+.quote-text {
+  text-align: left;
+  margin-bottom: 0.5em;
+}
+
+.quote-attribution {
+  text-align: right;
+  margin-top: 0;
+}
