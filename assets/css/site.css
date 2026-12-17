@@ -409,6 +409,12 @@ a[aria-current='page'] {
     margin: .15em 0 .3em;
 }
 
+@media (min-width: 78rem) {
+    .cover h1 {
+        font-size: clamp(3.5rem, 5vw, 5rem);
+    }
+}
+
 .cover h1 em {
     color: #b6e4cc;
     font-weight: normal;
