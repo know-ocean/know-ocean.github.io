@@ -1,7 +1,7 @@
 # Map author IDs used in post front matter to records with name, optional bio, role and links.
 jason-conner:
   name: Jason Conner
-  role: Fisheries biologist, NOAA Alaska Fisheries Science Center
+  role: Fisheries Biologist, Data Scientist
   photo: /assets/images/sponge_jc.jpg
   photo_alt: Jason Conner scuba diving over a coral reef, holding a camera.
   bio: >-
